@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-131747-16D3-RowenTotalAxialOrthogonality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a nonzero axial algebra $A$ over some field with a chosen generating axis set $X$ for which $A^\\perp=A$ under the least orthogonality relation associated to $X$?",
+          "title": "Rowen’s Question 5.1(3) on total canonical orthogonality in an axial algebra",
+          "value": "The canonical relation is determined by the multiplication and the chosen axes. This question asks whether those data can force all pairs to be orthogonal. In such an example every Frobenius form vanishes by Remark 3.11."
+        },
+        "zh": {
+          "statement": "是否存在某个域上的非零轴代数 $A$ 及其选定的生成轴集 $X$，使得由 $X$ 决定的最小正交关系满足 $A^\\perp=A$？",
+          "title": "Rowen 问题 5.1(3)：轴代数的典范正交关系能否覆盖所有向量对",
+          "value": "典范正交关系由乘法和选定的生成轴决定。此题问这些数据能否迫使每一对向量正交。由备注 3.11，这样的实例上的每个 Frobenius 型都恒为零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Louis Halle Rowen"
+        ],
+        "locator": "§5, Question 5.1(3), printed p. 13. The same possibility is raised in Remark 3.11, printed p. 8.",
+        "path": "README.md",
+        "prior_credit": "Rowen poses the existence question in Question 5.1(3). TrureTuring records an affirmative answer over the rationals in dimension three. Orthogonality between distinct eigenspaces forces one primitive axis into the canonical radical. Its ideal contains the other two basis axes, so the radical is all of the algebra.",
+        "revision": "ad3452009ca18bc96ab42e81d52d32b80c2dd2e3",
+        "sha256": "317551e05b4252a3dbc1786557abeed338b578c9901a439f6205f48af0003c83"
+      },
+      "state": "preparing",
+      "target_digest": "c9c935da0ce0223a7c53691a0c507178e913cb8c530f6de8e0fc291db042860b"
+    }
+  }
 }
