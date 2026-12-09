@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The field $F$ has characteristic different from $2$. The algebra $A$ is a faithful commutative $F$-algebra, with multiplication allowed to be nonassociative.",
+      "id": "base_algebra",
+      "lean_fragment": "  ∃ (F A : Type) (field : Field F) (group : AddCommGroup A),\n    letI := field\n    letI := group\n    ∃ algebraModule : Module F A,\n      letI := algebraModule\n      ∃ (L : A →ₗ[F] Module.End F A) (s : Finset F) (X : Set A),\n        Nontrivial A ∧ FaithfulSMul F A ∧ 0 ∈ s ∧ 1 ∈ s ∧ IsUnit (2 : F) ∧\n        (∀ μ ∈ s, ∀ ν ∈ s, μ ≠ ν → IsUnit (μ - ν)) ∧\n        (∀ x y, L x y = L y x) ∧ X.Countable ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose a countable generating set $X$ of axes and a common finite spectrum $S\\subseteq F$ containing $0$ and $1$. Each axis $a\\in X$ is a nonzero idempotent. Left multiplication $L_a$ satisfies $\\prod_{\\lambda\\in S}(L_a-\\lambda\\,\\mathrm{id}_A)=0$. Write $A_\\lambda(a)$ for its actual $\\lambda$-eigenspace, which may be zero.",
+      "id": "spectrum_and_axes",
+      "lean_fragment": "def RowenAxial.IsAxis {F A : Type} [Field F] [AddCommGroup A] [Module F A]\n    (L : A →ₗ[F] Module.End F A) (s : Finset F) (a : A) : Prop :=\n  a ≠ 0 ∧ L a a = a ∧\n    Polynomial.aeval (L a) (∏ μ ∈ s, (Polynomial.X - Polynomial.C μ)) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose a countable generating set $X$ of axes and a common finite spectrum $S\\subseteq F$ containing $0$ and $1$.",
+      "id": "generating_axes",
+      "lean_fragment": "def RowenAxial.Generates {F A : Type} [Field F] [AddCommGroup A] [Module F A]\n    (L : A →ₗ[F] Module.End F A) (X : Set A) : Prop :=\n  ∀ B : Submodule F A, X ⊆ B → (∀ x ∈ B, ∀ y ∈ B, L x y ∈ B) → B = ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For these data an admissible relation $R$ pairs every vector in $A_\\mu(a)$ with every vector in $A_\\nu(a)$ for each $a\\in X$ and distinct $\\mu,\\nu\\in S$.",
+      "id": "distinct_eigenspaces",
+      "lean_fragment": "  (∀ a ∈ X, ∀ μ ∈ s, ∀ ν ∈ s, μ ≠ ν →\n    ∀ x ∈ Module.End.eigenspace (L a) μ, ∀ y ∈ Module.End.eigenspace (L a) ν, R x y) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The relation is symmetric, is closed under finite $F$-linear combinations in the first argument for a fixed second argument",
+      "id": "symmetry_and_linear_closure",
+      "lean_fragment": "  (∀ x y, R x y ↔ R y x) ∧\n  (∀ (n : ℕ) (x : Fin n → A) (t : Fin n → F) (w : A),\n    (∀ i, R (x i) w) → R (∑ i, t i • x i) w) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfies $R(u,yv)\\Rightarrow R(yu,v)$ for all $u,y,v\\in A$.",
+      "id": "multiplication_transfer",
+      "lean_fragment": "  (∀ u y v, R u (L y v) → R (L y u) v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\perp$ be the intersection of all these relations and set $A^\\perp=\\{u\\in A:\\ u\\perp v\\ \\text{for every }v\\in A\\}$.",
+      "id": "least_relation_and_radical",
+      "lean_fragment": "def RowenAxial.canonicalRadical {F A : Type} [Field F] [AddCommGroup A] [Module F A]\n    (L : A →ₗ[F] Module.End F A) (s : Finset F) (X : Set A) : Set A :=\n  {x | ∀ y, ∀ R : A → A → Prop, RowenAxial.IsOrthogonality L s X R → R x y}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a nonzero axial algebra $A$ over some field with a chosen generating axis set $X$ for which $A^\\perp=A$ under the least orthogonality relation associated to $X$?",
+      "id": "nontrivial_totality",
+      "lean_fragment": "        (∀ a ∈ X, RowenAxial.IsAxis L s a) ∧ RowenAxial.Generates L X ∧\n        RowenAxial.canonicalRadical L s X = Set.univ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ad3452009ca18bc96ab42e81d52d32b80c2dd2e3",
+  "reading": {
+    "en": {
+      "contribution": "Question 5.1(3) asks whether a nonzero axial algebra can have total least orthogonality. The fixed TrureTuring result gives an affirmative witness over the rationals in dimension three.",
+      "credit": "Louis Halle Rowen posed Question 5.1(3) in The Axial Radical, arXiv:2611.29405v1. TrureTuring proves the affirmative instance in its fixed RowenTotalAxialOrthogonality.result declaration.",
+      "motivation": "The least orthogonality relation is forced by multiplication and a chosen generating set of axes. By Remark 3.11 its radical lies in every Frobenius radical, so totality forces every Frobenius form to vanish.",
+      "statement": "Does there exist a nonzero axial algebra $A$ over some field with a chosen generating axis set $X$ for which $A^\\perp=A$ under the least orthogonality relation associated to $X$?",
+      "title": "Rowen’s Question 5.1(3) on total canonical orthogonality in an axial algebra"
+    },
+    "zh": {
+      "contribution": "问题 5.1(3) 询问非零轴代数的最小正交关系能否覆盖全部向量对。TrureTuring 的固定声明给出一个三维有理数见证。",
+      "credit": "Louis Halle Rowen 在《The Axial Radical》初版中提出问题 5.1(3)。TrureTuring 的固定声明 RowenTotalAxialOrthogonality.result 给出肯定解答。",
+      "motivation": "最小正交关系由乘法和选定的生成轴集决定。由备注 3.11，它的根包含于任一 Frobenius 根，因此若该根等于整个代数，每个 Frobenius 型都恒为零。",
+      "statement": "是否存在某个域上的非零轴代数 $A$ 及其选定的生成轴集 $X$，使得由 $X$ 决定的最小正交关系满足 $A^\\perp=A$？",
+      "title": "Rowen 问题 5.1(3)：轴代数的典范正交关系能否覆盖所有向量对"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-131747-16D3-RowenTotalAxialOrthogonality",
+  "review_scope": {
+    "boundary_cases": "The zero algebra is excluded, while zero eigenspaces are allowed. Finite generation fits countability, and empty finite sums agree with the zero-vector pairs forced by the spectral decomposition and relation axioms.",
+    "correspondence": {
+      "conclusion": "The exact existential question is whether the canonical radical can equal the whole carrier. Every vector must be related to every vector by each admissible relation for the chosen witness.",
+      "correspondence": "Each excerpt is taken verbatim from the frozen README and paired with the corresponding frozen Lean fragment. The Proposition 2.7 decomposition and symmetry justify the empty-sum and transfer details in the relation axioms.",
+      "definitions": "Definitions 2.1(1)–(5) give the left action, actual eigenspaces, axes and their generation. Definitions 3.4 and 3.6 give admissibility and the least orthogonality, whose radical is used in Section 4.1.",
+      "hypotheses": "The base is a field with 2 invertible as in Sections 2 and 4. The common finite spectrum contains 0 and 1 with unit differences, and the nonzero faithful commutative algebra is generated by a countable set of axes.",
+      "reviewer": "site-review-93-H0rK8PHEvyRAK8_MFZhQsjWWnk5Jp1V5dd0SSOWY",
+      "scope": "The registration is the existence question alone, with the author and version fixed. The cited witness also satisfies primitivity and the basic fusion rules. The neighboring questions in Section 5 have their own statements.",
+      "source_statement": "Rowen, The Axial Radical, arXiv:2611.29405v1, printed page 13, Question 5.1(3), asks whether a nontrivial axial algebra can satisfy A⊥ = A. Remark 3.11 on printed page 8 raises the same possibility."
+    },
+    "dependencies": "The comparison uses the paper’s Sections 2, 3.1 and 4.1 and Question 5.1(3). The upstream declaration provides an affirmative witness and the local solution transports its endomorphism product to the polynomial evaluation.",
+    "domains": "The target existentially chooses a field, a faithful vector space, a commutative bilinear multiplication, a common finite spectrum and a countable set of axes. All relationship and generation tests use these same data.",
+    "nonvacuity": "The total relation is admissible, so the family forming the intersection is inhabited. The fixed TrureTuring result supplies a nonzero rational algebra satisfying the stronger conclusion that every admissible relation is total.",
+    "preparer": "site-publication-ad3452009ca18bc96ab42e81d52d32b80c2dd2e3",
+    "reviewer": "site-review-93-H0rK8PHEvyRAK8_MFZhQsjWWnk5Jp1V5dd0SSOWY",
+    "source_sha256": "317551e05b4252a3dbc1786557abeed338b578c9901a439f6205f48af0003c83",
+    "target_digest": "c9c935da0ce0223a7c53691a0c507178e913cb8c530f6de8e0fc291db042860b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Louis Halle Rowen"
+    ],
+    "locator": "§5, Question 5.1(3), printed p. 13. The same possibility is raised in Remark 3.11, printed p. 8.",
+    "path": "README.md",
+    "prior_credit": "Rowen poses the existence question in Question 5.1(3). TrureTuring records an affirmative answer over the rationals in dimension three. Orthogonality between distinct eigenspaces forces one primitive axis into the canonical radical. Its ideal contains the other two basis axes, so the radical is all of the algebra.",
+    "revision": "ad3452009ca18bc96ab42e81d52d32b80c2dd2e3",
+    "sha256": "317551e05b4252a3dbc1786557abeed338b578c9901a439f6205f48af0003c83"
+  },
+  "source_digest": "317551e05b4252a3dbc1786557abeed338b578c9901a439f6205f48af0003c83",
+  "sources": {
+    "README.md": {
+      "sha256": "317551e05b4252a3dbc1786557abeed338b578c9901a439f6205f48af0003c83"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.AlgebraMap\nimport Mathlib.Data.Set.Countable\nimport Mathlib.LinearAlgebra.Eigenspace.Basic\n\nopen scoped BigOperators\n\n/-- Definition 2.1(3). The product of the indicated linear factors annihilates left multiplication. -/\ndef RowenAxial.IsAxis {F A : Type} [Field F] [AddCommGroup A] [Module F A]\n    (L : A →ₗ[F] Module.End F A) (s : Finset F) (a : A) : Prop :=\n  a ≠ 0 ∧ L a a = a ∧\n    Polynomial.aeval (L a) (∏ μ ∈ s, (Polynomial.X - Polynomial.C μ)) = 0\n\n/-- Definition 2.1(5). Generation is by multiplication and linear combinations. -/\ndef RowenAxial.Generates {F A : Type} [Field F] [AddCommGroup A] [Module F A]\n    (L : A →ₗ[F] Module.End F A) (X : Set A) : Prop :=\n  ∀ B : Submodule F A, X ⊆ B → (∀ x ∈ B, ∀ y ∈ B, L x y ∈ B) → B = ⊤\n\n/-- Definition 3.4. The transfer rule is oriented as in the paper. -/\ndef RowenAxial.IsOrthogonality {F A : Type} [Field F] [AddCommGroup A] [Module F A]\n    (L : A →ₗ[F] Module.End F A) (s : Finset F) (X : Set A) (R : A → A → Prop) : Prop :=\n  (∀ a ∈ X, ∀ μ ∈ s, ∀ ν ∈ s, μ ≠ ν →\n    ∀ x ∈ Module.End.eigenspace (L a) μ, ∀ y ∈ Module.End.eigenspace (L a) ν, R x y) ∧\n  (∀ x y, R x y ↔ R y x) ∧\n  (∀ (n : ℕ) (x : Fin n → A) (t : Fin n → F) (w : A),\n    (∀ i, R (x i) w) → R (∑ i, t i • x i) w) ∧\n  (∀ u y v, R u (L y v) → R (L y u) v)\n\n/-- Definitions 3.4–3.6. The least orthogonality relation is the intersection of all of them. -/\ndef RowenAxial.canonicalRadical {F A : Type} [Field F] [AddCommGroup A] [Module F A]\n    (L : A →ₗ[F] Module.End F A) (s : Finset F) (X : Set A) : Set A :=\n  {x | ∀ y, ∀ R : A → A → Prop, RowenAxial.IsOrthogonality L s X R → R x y}\n\n/-- Rowen, The Axial Radical, arXiv:2611.29405v1, Question 5.1(3). -/\ndef wishpool_target_prop : Prop :=\n  ∃ (F A : Type) (field : Field F) (group : AddCommGroup A),\n    letI := field\n    letI := group\n    ∃ algebraModule : Module F A,\n      letI := algebraModule\n      ∃ (L : A →ₗ[F] Module.End F A) (s : Finset F) (X : Set A),\n        Nontrivial A ∧ FaithfulSMul F A ∧ 0 ∈ s ∧ 1 ∈ s ∧ IsUnit (2 : F) ∧\n        (∀ μ ∈ s, ∀ ν ∈ s, μ ≠ ν → IsUnit (μ - ν)) ∧\n        (∀ x y, L x y = L y x) ∧ X.Countable ∧\n        (∀ a ∈ X, RowenAxial.IsAxis L s a) ∧ RowenAxial.Generates L X ∧\n        RowenAxial.canonicalRadical L s X = Set.univ\n",
+    "state": "preparing",
+    "target_digest": "c9c935da0ce0223a7c53691a0c507178e913cb8c530f6de8e0fc291db042860b"
+  },
+  "target_id": "proposition"
+}

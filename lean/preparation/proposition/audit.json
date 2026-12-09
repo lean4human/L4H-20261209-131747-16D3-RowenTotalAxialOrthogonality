@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "IsUnit (2 : F) excludes characteristic two in a field. The data allow a nonassociative algebra and require no multiplicative identity.",
+      "clause": "base_algebra",
+      "conclusion": "The algebra on which the existential conclusion is tested has the required faithful scalar action, bilinear commutative multiplication and invertible scalar 2.",
+      "definitions": "The linear map into linear endomorphisms encodes a multiplication linear in each argument. FaithfulSMul expresses faithfulness of the base field action.",
+      "dependencies": "The additive group and module instances interpret inputs to L and its endomorphisms. No Frobenius form or associativity of the multiplication is required.",
+      "hypotheses": "Section 2 requires a faithful commutative algebra and 1/2 in the base. Section 4 introduces the standing field assumption used in Section 5.",
+      "nonvacuity": "Nontrivial A excludes the zero module. The fixed TrureTuring declaration provides the field of rationals and the nonzero three-dimensional carrier.",
+      "quantifiers": "The field, carrier, field operations, additive group, module and multiplication are existentially chosen in the same witness. Commutativity holds for every pair of elements.",
+      "scope_and_credit": "The standing assumptions are Rowen’s in Sections 2 and 4. The rational specialization belongs to the TrureTuring witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Definition 2.1(2) permits zero eigenspaces, so an element of s need not occur as an actual eigenvalue of every L a. The axis itself must be nonzero.",
+      "clause": "spectrum_and_axes",
+      "conclusion": "For each chosen axis a, L a a equals a and evaluation of the product over the common spectrum gives the zero endomorphism.",
+      "definitions": "Definition 2.1(3) uses a nonzero idempotent and an annihilating product of linear factors of its left multiplication. Polynomial.aeval in Module.End evaluates exactly these factors.",
+      "dependencies": "The left action from the algebra clause determines the endomorphism and its actual eigenspaces. Rowen’s Proposition 2.7 gives the decomposition for the square-free split annihilator.",
+      "hypotheses": "Target lines 40–44 require 0 and 1 in the finite set and unit differences for unequal spectral values. Line 44 applies IsAxis to every member of X.",
+      "nonvacuity": "The zero and one spectral values are distinct in a field. The rational witness uses the common set {0, 1, 2, 3} and finite axes with actual one-eigenspaces.",
+      "quantifiers": "One finite spectrum is chosen for all axes in X. Each member of X is tested separately. The unit-difference test covers every pair of distinct members of the spectrum.",
+      "scope_and_credit": "The frozen axis predicate follows Rowen’s Definition 2.1. The cited TrureTuring witness also verifies primitive axes and the basic fusion rules in Remark 2.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A finite set qualifies as countable. An empty generating set would force the bottom submodule to equal the full carrier and contradict Nontrivial A.",
+      "clause": "generating_axes",
+      "conclusion": "The chosen axes generate the entire algebra under linear combinations and multiplication, as required for an axial algebra over X.",
+      "definitions": "A submodule closed under L x y for x and y in the submodule is a subalgebra in the sense of Definition 2.1(5). The universal property expresses generation by X.",
+      "dependencies": "Generation uses the same bilinear multiplication and scalar module as the algebra clause. The same X supplies every seed of the least orthogonality relation.",
+      "hypotheses": "Target lines 43–44 require X.Countable and require every element of X to satisfy IsAxis before asserting generation.",
+      "nonvacuity": "The rational instance in the fixed declaration takes three basis axes. Their span already equals the carrier and hence suffices for algebra generation.",
+      "quantifiers": "The witness chooses a single set X. Every submodule B containing X and closed under products of all its pairs must equal the full module.",
+      "scope_and_credit": "Countable generation comes from Rowen’s Definition 2.1(5). The finite basis realization is part of the TrureTuring witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition includes zero vectors in either eigenspace. When μ = ν, this clause imposes no requirement on pairs within that eigenspace.",
+      "clause": "distinct_eigenspaces",
+      "conclusion": "The admissibility seed is R x y for all pairs across those eigenspaces, which implements Rowen’s Definition 3.4(1).",
+      "definitions": "Module.End.eigenspace (L a) μ is the submodule of vectors x with L a x = μ • x, as in Definition 2.1(2).",
+      "dependencies": "This clause uses the actual eigenspaces of the same left multiplication that satisfies IsAxis. It is required of every candidate entering the intersection.",
+      "hypotheses": "The spectral labels both belong to the common spectrum and satisfy μ ≠ ν. The two eigenspaces refer to the same axis.",
+      "nonvacuity": "The prescribed spectrum has at least 0 and 1. The rational instance has nonzero eigenspaces of distinct eigenvalues, which provide the seeds for its totality result.",
+      "quantifiers": "Every admissible R must relate every x and y in the two actual eigenspaces, for every a in X and every unequal pair of eigenvalues in s.",
+      "scope_and_credit": "Distinct-eigenspace orthogonality is Rowen’s axiom. The finite-dimensional rational example uses these seeds to force further pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n = 0 sum requires R 0 w. This follows from Rowen’s axioms by seeding 0 against each spectral component of w, then using symmetry and finite linear closure.",
+      "clause": "symmetry_and_linear_closure",
+      "conclusion": "Swapped pairs remain in the relation, and linear combinations of elements in an orthogonality fiber remain in that fiber.",
+      "definitions": "The biconditional expresses Definition 3.4(2). The Fin n sum of scalar multiples expresses Definition 3.4(3), and symmetry gives closure in the second argument.",
+      "dependencies": "The zero-pair argument uses Proposition 2.7 and the distinct-eigenspace axiom. Symmetry transfers closure to the argument used in the iterative construction of Definition 3.6.",
+      "hypotheses": "The sum rule assumes that each summand vector is related to the fixed w. Scalars are arbitrary elements of the base field.",
+      "nonvacuity": "A chosen axis exists by generation of the nonzero algebra. The decomposition at that axis and distinct labels 0 and 1 supply zero-pair seeds even when some eigenspaces vanish.",
+      "quantifiers": "Symmetry is quantified over all x and y. Finite linear closure is quantified over every n, every family of n vectors and scalars, and every fixed second argument w.",
+      "scope_and_credit": "These are the closure axioms of Rowen’s Definition 3.4, with the finite-sum indexing making the zero-vector case explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rule covers zero products and zero multipliers directly. It requires no division by an algebra element and no cancellation.",
+      "clause": "multiplication_transfer",
+      "conclusion": "Multiplication by y moves from the second argument to the first. Symmetry gives the reverse move by swapping the arguments before and after applying the same axiom.",
+      "definitions": "L y v and L y u denote yv and yu in the same algebra. The orientation is R(u, yv) implies R(yu, v), as stated in Definition 3.4(4).",
+      "dependencies": "Definition 3.6 prints the transfer in the reverse direction during the iteration. The two rules are equivalent for symmetric relations by applying the forward rule to v, y, u.",
+      "hypotheses": "For a given triple u, y, v, the premise is orthogonality of u to yv in the candidate relation. No nonzero assumption on the triple appears.",
+      "nonvacuity": "The total binary relation satisfies this implication. The rational witness also forces actual pairs by this rule in every admissible relation.",
+      "quantifiers": "The transfer implication holds for all u, y and v in the carrier. The multiplier y ranges over the algebra and is independent of the chosen axes.",
+      "scope_and_credit": "This is Rowen’s multiplication transfer axiom. It is an axiom about orthogonality in the algebra and does not assume an associative multiplication.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition continues to use all pairs when the least relation is total. The total relation is itself admissible, so the family being intersected is always inhabited.",
+      "clause": "least_relation_and_radical",
+      "conclusion": "The set in Target line 31 is the radical A⊥ for the least relation, as used in Definition 3.6, Remark 3.11 and Section 4.1.",
+      "definitions": "Pointwise universal quantification over admissible R is their intersection. Requiring every y in that intersection with x is the orthogonal complement of the entire carrier.",
+      "dependencies": "The interpretation relies on the four relation axioms of Definition 3.4 and the intersection description immediately preceding Definition 3.6.",
+      "hypotheses": "The admissible family is formed using the fixed algebra, spectrum and generating set. Its members must satisfy all four clauses of the relation predicate.",
+      "nonvacuity": "Every closure axiom is preserved under intersection. Thus the quantifier computes a genuine admissible least relation and is not an implication over an empty family.",
+      "quantifiers": "For a vector x to belong to the radical, every y in the carrier and every binary relation R satisfying IsOrthogonality must satisfy R x y.",
+      "scope_and_credit": "Rowen defines the least orthogonality and its radical. The fixed TrureTuring declaration gives a witness where this radical is the entire carrier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero algebra is excluded, and no lower bound on dimension or positive characteristic is requested. In the witness the axes form a finite generating set.",
+      "clause": "nontrivial_totality",
+      "conclusion": "The frozen proposition asserts the affirmative existence asked in Question 5.1(3). The three-dimensional rational witness yields the requested direction.",
+      "definitions": "Set.univ is the whole underlying carrier, so canonicalRadical L s X = Set.univ is precisely A⊥ = A with respect to the chosen X.",
+      "dependencies": "This equality uses the canonical radical defined on lines 29–31 and every earlier conjunct on the same witness. Remark 3.11 then implies that every Frobenius form on the witness vanishes.",
+      "hypotheses": "Nontrivial A and the other requirements are conjuncts on the same existential witness. Orthogonality is evaluated through the least relation of that witness.",
+      "nonvacuity": "The fixed result supplies a nontrivial faithful algebra on Fin 3 → ℚ and the equality with the entire carrier. Totality is forced for all admissible relations.",
+      "quantifiers": "The target existentially chooses the data of one nonzero algebra and one generating set. The radical equality requires every x in that one carrier to be orthogonal to every y.",
+      "scope_and_credit": "Louis Halle Rowen poses the question in Section 5 and raises the same possibility in Remark 3.11. TrureTuring supplies the affirmative rational witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "08454a4821f0454332bb57007d024e42ae63346b9aa052d2d468e83417c7564b",
+  "repository": "lean4human/L4H-20261209-131747-16D3-RowenTotalAxialOrthogonality",
+  "reviewer_operation": "site-review-93-H0rK8PHEvyRAK8_MFZhQsjWWnk5Jp1V5dd0SSOWY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses cover the entire proposition of Question 5.1(3) in arXiv:2611.29405v1 and its use of the standing field and algebra assumptions. They cover the spectrum and actual eigenspaces, chosen generating axes, all four admissibility axioms, the intersection of all such relations and the radical equality on a nonzero witness. The transfer directions in Definitions 3.4 and 3.6 agree in the presence of symmetry. Remark 3.11 is a second location of the existence question. The other numbered questions have distinct requested conclusions.",
+  "source_digest": "317551e05b4252a3dbc1786557abeed338b578c9901a439f6205f48af0003c83",
+  "target_id": "proposition"
+}
